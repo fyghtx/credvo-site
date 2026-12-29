@@ -5,58 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Credvo: use every card perk</title>
 <meta name="description" content="See your credit card benefits, what to use and by when. No bank login, no subscription. Coming to iPhone.">
+<meta property="og:title" content="Credvo: use every card perk">
+<meta property="og:description" content="What to use, where, and by when. No bank login.">
+<meta property="og:image" content="https://credvo.co/touse.png">
+<meta name="theme-color" content="#08080a">
 <link rel="icon" href="logo.svg">
 <style>
+  :root { --gold: #e3c681; --ink: #f6f3ec; --mute: #a7a299; --line: rgba(255,255,255,.09); --panel: rgba(255,255,255,.045); }
   * { box-sizing: border-box; margin: 0; }
-  body { font: 17px/1.55 -apple-system, system-ui, sans-serif; background: #0b0b0c; color: #f4f1ea; }
-  main { max-width: 920px; margin: 0 auto; padding: 0 22px; }
-  .hero { text-align: center; padding: 56px 0 40px; }
-  .hero img { width: 96px; height: 96px; border-radius: 22px; }
-  .name { color: #d9bd7a; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; font-size: 14px; margin: 14px 0 18px; }
-  h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.08; letter-spacing: -.02em; }
-  .lead { max-width: 540px; margin: 18px auto 24px; color: #b9b5ac; font-size: 19px; }
-  .soon { display: inline-block; background: #d9bd7a; color: #17130a; font-weight: 600; border-radius: 99px; padding: 11px 22px; }
-  .shots { display: flex; justify-content: center; gap: 24px; padding: 8px 0 48px; }
-  .shots img { width: 44%; max-width: 280px; height: auto; border-radius: 34px; border: 1px solid #333; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
-  .box { background: #1c1c1e; border-radius: 18px; padding: 20px; }
-  h2 { font-size: 18px; color: #d9bd7a; margin-bottom: 4px; }
-  .box p { color: #c9c5bc; font-size: 16px; }
-  .price { text-align: center; padding: 48px 0; }
-  .price p { color: #b9b5ac; max-width: 520px; margin: 8px auto 0; }
-  footer { border-top: 1px solid #262626; padding: 24px 0 40px; text-align: center; font-size: 14px; color: #8d897f; }
-  a { color: #d9bd7a; }
+  html { scroll-behavior: smooth; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background: #08080a; color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  nav { position: sticky; top: 0; z-index: 5; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background: rgba(8,8,10,.72); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .links { display: flex; gap: 24px; font-size: 15px; }
+  .links a { color: var(--mute); text-decoration: none; }
+  .links a:hover { color: var(--ink); }
+  header { position: relative; padding: 76px 0 40px; }
+  header::before { content: ""; position: absolute; inset: -160px 0 auto; height: 720px; background: radial-gradient(50% 55% at 70% 45%, rgba(227,198,129,.20), transparent 70%); pointer-events: none; }
+  .hero { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+  .pill { display: inline-block; border: 1px solid rgba(227,198,129,.4); color: var(--gold); border-radius: 99px; padding: 5px 14px; font-size: 14px; font-weight: 600; }
+  h1 { font-size: clamp(40px, 6.4vw, 68px); line-height: 1.04; letter-spacing: -.035em; margin: 20px 0; }
+  h1 span { background: linear-gradient(100deg, #f8e7b4, #d4af62 55%, #a98439); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: var(--mute); font-size: 20px; max-width: 500px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn { border-radius: 99px; padding: 13px 24px; font-weight: 600; text-decoration: none; font-size: 16px; }
+  .primary { background: linear-gradient(135deg, #f4dfa6, #c99f4f); color: #1a1405; }
+  .ghost { border: 1px solid var(--line); background: var(--panel); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; color: var(--mute); font-size: 14px; }
+  .facts span::before { content: "✓"; color: var(--gold); margin-right: 6px; }
+  .phone { border-radius: 46px; padding: 9px; background: linear-gradient(150deg, #55524b, #19191b 35%, #2c2a26); box-shadow: 0 40px 90px rgba(0,0,0,.65); width: 100%; max-width: 300px; }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 38px; }
+  .stack { position: relative; display: flex; justify-content: center; min-height: 640px; align-items: center; }
+  .stack .phone:first-child { max-width: 260px; position: absolute; left: 0; transform: rotate(-8deg) translateY(30px); opacity: .75; }
+  .stack .phone:last-child { position: relative; max-width: 290px; transform: rotate(3deg); margin-left: 70px; }
+  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 72px 0; }
+  .feature .phone { justify-self: center; max-width: 280px; }
+  .feature.flip .phone { order: -1; }
+  h2 { font-size: clamp(30px, 4vw, 44px); line-height: 1.12; letter-spacing: -.025em; margin-bottom: 14px; }
+  .kicker { color: var(--gold); font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+  .feature p, .sub { color: var(--mute); font-size: 18px; }
+  .title { text-align: center; padding-top: 64px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 34px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 24px; }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { color: var(--mute); font-size: 16px; }
+  .num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(227,198,129,.14); color: var(--gold); font-weight: 700; margin-bottom: 14px; }
+  .plans { max-width: 720px; margin: 34px auto 0; }
+  .plans ul { list-style: none; padding: 0; margin-top: 12px; }
+  .plans li { padding: 7px 0; border-top: 1px solid var(--line); color: var(--mute); font-size: 16px; }
+  .plans .full { border-color: rgba(227,198,129,.45); background: rgba(227,198,129,.07); }
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--mute); margin-top: 8px; }
+  .faq { max-width: 720px; margin: 24px auto 0; }
+  footer { border-top: 1px solid var(--line); margin-top: 88px; padding: 30px 0 46px; text-align: center; color: var(--mute); font-size: 14px; }
+  footer p + p { margin-top: 10px; }
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  @keyframes rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 800px) {
+    .hero, .feature { grid-template-columns: 1fr; text-align: center; }
+    .feature { padding: 48px 0; gap: 34px; }
+    .feature.flip .phone { order: 0; }
+    .lead { margin: 0 auto; }
+    .actions, .facts { justify-content: center; }
+    .stack { min-height: 520px; }
+    .stack .phone:first-child { max-width: 200px; }
+    .stack .phone:last-child { max-width: 230px; margin-left: 60px; }
+    .links a:not(:last-child) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .reveal { animation: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <img src="logo.svg" alt="">
-    <div class="name">Credvo</div>
-    <h1>You pay the annual fee.<br>Use what comes with it.</h1>
-    <p class="lead">See your credit card benefits in one place: what to use, where, and by when. No bank login.</p>
-    <span class="soon">Coming soon to iPhone</span>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="logo.svg" alt="">Credvo</a>
+  <div class="links"><a href="#features">Features</a><a href="#plans">Free and full</a><a href="#faq">Questions</a><a href="support.html">Support</a></div>
+</div></nav>
+
+<header id="top"><div class="wrap hero">
+  <div>
+    <span class="pill">Coming soon to iPhone</span>
+    <h1>You pay the fee.<br><span>Use every perk.</span></h1>
+    <p class="lead">Credvo shows your credit card benefits in one place: what to use, where, and by when.</p>
+    <div class="actions"><a class="btn primary" href="#features">See how it works</a><a class="btn ghost" href="mailto:support@credvo.co?subject=Tell%20me%20when%20Credvo%20is%20out">Tell me when it's out</a></div>
+    <div class="facts"><span>No bank login</span><span>No subscription</span><span>No ads</span></div>
+  </div>
+  <div class="stack">
+    <div class="phone"><img src="memberships.png" alt="Membership cards in a stack" width="600" height="1300"></div>
+    <div class="phone"><img src="touse.png" alt="Credits still unused and their deadlines" width="600" height="1300"></div>
+  </div>
+</div></header>
+
+<main class="wrap" id="features">
+  <section class="feature reveal">
+    <div><div class="kicker">Use it or lose it</div><h2>See what's about to expire.</h2><p>Every unused credit, sorted by deadline, with reminders before it runs out.</p></div>
+    <div class="phone"><img src="touse.png" alt="The To use screen" width="600" height="1300" loading="lazy"></div>
   </section>
-  <section class="shots">
-    <img src="touse.png" alt="Credvo showing credits still unused and their deadlines" width="552" height="1200">
-    <img src="memberships.png" alt="Credvo showing membership cards in a stack" width="552" height="1200">
+  <section class="feature flip reveal">
+    <div><div class="kicker">Best card</div><h2>Know which card to pull out.</h2><p>Dining, groceries, gas, travel. See which of your own cards earns the most.</p></div>
+    <div class="phone"><img src="best.png" alt="Which card to use for each kind of spending" width="600" height="1300" loading="lazy"></div>
   </section>
-  <section class="grid">
-    <div class="box"><h2>Never miss a credit</h2><p>See what is still unused and get reminders before it runs out.</p></div>
-    <div class="box"><h2>Pick the right card</h2><p>Check which of your cards to use, and what is nearby.</p></div>
-    <div class="box"><h2>Airport lounges</h2><p>Find lounges near you or at your airport.</p></div>
-    <div class="box"><h2>Memberships too</h2><p>Keep loyalty numbers and barcodes in one stack.</p></div>
-    <div class="box"><h2>Is it worth the fee?</h2><p>Compare what you used with what you paid. Full version.</p></div>
-    <div class="box"><h2>Private by design</h2><p>No account and no card numbers. Your list stays on your iPhone, or in your own iCloud.</p></div>
+  <section class="feature reveal">
+    <div><div class="kicker">Memberships</div><h2>Your loyalty cards, one stack.</h2><p>Keep numbers and barcodes together, and hide the private ones behind Face ID.</p></div>
+    <div class="phone"><img src="memberships.png" alt="Membership cards in a stack" width="600" height="1300" loading="lazy"></div>
   </section>
-  <section class="price">
-    <h2>Free to start. No subscription.</h2>
-    <p>The full version is a one-time purchase.</p>
+
+  <section class="title reveal"><h2>Set up in a minute.</h2>
+    <div class="grid">
+      <div class="card"><span class="num">1</span><h3>Pick your cards</h3><p>Choose them from a list. No card numbers.</p></div>
+      <div class="card"><span class="num">2</span><h3>Get reminded</h3><p>Credvo tells you before credits and fees come due.</p></div>
+      <div class="card"><span class="num">3</span><h3>Mark it used</h3><p>Tick off each credit and see what you've saved.</p></div>
+    </div>
   </section>
-  <footer>
-    <p><a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:support@credvo.co">support@credvo.co</a></p>
-    <p>Credvo is not financial advice and is not affiliated with or endorsed by any bank or card company. Screenshots show sample data.</p>
-  </footer>
+
+  <section class="title reveal" id="plans"><h2>Free to start.</h2><p class="sub">The full version is paid once. No subscription.</p>
+    <div class="grid plans">
+      <div class="card"><h3>Free</h3><ul><li>Up to 2 cards</li><li>Deadlines and reminders</li><li>Nearby and Best card</li><li>Up to 3 memberships</li></ul></div>
+      <div class="card full"><h3>Full</h3><ul><li>All your cards and memberships</li><li>"You're here" alerts</li><li>"Worth its fee?" check and savings report</li><li>Widgets and iCloud sync</li></ul></div>
+    </div>
+  </section>
+
+  <section class="title reveal" id="faq"><h2>Questions</h2></section>
+  <div class="faq">
+    <details><summary>Do you need my bank login?</summary><p>No. You pick your cards from a list and mark credits as used yourself.</p></details>
+    <details><summary>Where is my data?</summary><p>On your iPhone, or in your own iCloud if you turn on sync. There is no Credvo account. <a href="privacy.html">Privacy policy</a></p></details>
+    <details><summary>Which languages?</summary><p>English, Japanese and Traditional Chinese. Card benefit names are in English.</p></details>
+    <details><summary>Is Credvo part of my bank?</summary><p>No. Card terms change, so check your bank's page before you rely on a benefit.</p></details>
+  </div>
 </main>
+
+<footer><div class="wrap">
+  <p><a href="support.html">Support</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:support@credvo.co">support@credvo.co</a></p>
+  <p>Credvo is not financial advice and is not affiliated with or endorsed by any bank or card company. Screenshots show sample data.</p>
+</div></footer>
 </body>
 </html>
