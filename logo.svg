@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Credvo">
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E7B4"/><stop offset=".5" stop-color="#D4AF62"/><stop offset="1" stop-color="#9A7430"/></linearGradient>
+    <linearGradient id="middle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A355"/><stop offset="1" stop-color="#7C5C22"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#0B0B0C"/>
+  <g transform="translate(256 256) scale(.94) translate(-240 -270)">
+    <g transform="rotate(-28 130 390)"><rect x="130" y="210" width="270" height="172" rx="24" fill="#6E5626" stroke="#0B0B0C" stroke-width="8"/></g>
+    <g transform="rotate(-9 130 390)"><rect x="130" y="210" width="270" height="172" rx="24" fill="url(#middle)" stroke="#0B0B0C" stroke-width="8"/></g>
+    <g transform="rotate(10 130 390)"><rect x="130" y="210" width="270" height="172" rx="24" fill="url(#front)" stroke="#0B0B0C" stroke-width="8"/><rect x="160" y="240" width="54" height="40" rx="9" fill="#0B0B0C" opacity=".75"/></g>
+  </g>
+</svg>
